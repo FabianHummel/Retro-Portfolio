@@ -59,7 +59,7 @@ const Home: Component = () => {
         <style>{homeStyle}</style>
 
         <section id="home-section" class="relative sm:overflow-clip flex flex-col sm:justify-center items-start pl-4 sm:pl-10 md:pl-24 lg:pl-42 xl:pl-60 pt-18 sm:pt-52">
-            <div id="background-images" style={{
+            <div id="background-images" class="background-3" style={{
                 "--offset-x": depthX() + "px",
                 "--offset-y": depthY() + "px",
                 "animation-timeline": "--parallax"
