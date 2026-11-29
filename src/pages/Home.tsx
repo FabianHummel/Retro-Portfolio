@@ -5,40 +5,12 @@ import { ChapterText, DownArrow, SVGCircle, SVGLine, VerticalLine } from "@compo
 import { TypedText } from "@components/shared/TypedText";
 import { A } from "@solidjs/router";
 import { theme } from "@src/App";
-import { Component, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { Component } from "solid-js";
 import homeStyle from "@components/home/style.css?inline";
-import { createMousePosition } from "@solid-primitives/mouse";
 import AustriaFlag from "@components/home/AustriaFlag";
+import { Background2 } from "@components/home/Background2";
 
 const Home: Component = () => {
-
-    const pos = createMousePosition(window, {
-        touch: false
-    });
-
-    window.addEventListener("deviceorientation", (event) => {
-        setDepthX(event.gamma / 4.0);
-        setDepthY(event.beta / 10.0);
-    });
-
-    function sineSmoothstep(x) {
-        if (x <= -1) return -1;
-        if (x >= 1) return 1;
-        return Math.sin((Math.PI / 2) * x);
-    }
-
-    const DEPTH_FACTOR = 5;
-
-    createEffect(() => {
-        setDepthX(DEPTH_FACTOR * (sineSmoothstep(pos.x / window.innerWidth * 2 - 1)));
-    });
-
-    createEffect(() => {
-        setDepthY(DEPTH_FACTOR * (sineSmoothstep((pos.y - window.scrollY) / window.innerHeight) * 2 - 1));
-    });
-
-    const [depthX, setDepthX] = createSignal(0.0);
-    const [depthY, setDepthY] = createSignal(0.0);
 
     function getAge() {
         var today = new Date();
@@ -59,11 +31,7 @@ const Home: Component = () => {
         <style>{homeStyle}</style>
 
         <section id="home-section" class="relative sm:overflow-clip flex flex-col sm:justify-center items-start pl-4 sm:pl-10 md:pl-24 lg:pl-42 xl:pl-60 pt-18 sm:pt-52">
-            <div id="background-images" class="background-3" style={{
-                "--offset-x": depthX() + "px",
-                "--offset-y": depthY() + "px",
-                "animation-timeline": "--parallax"
-            }} />
+            <Background2 id="background-image" />
 
             <h1 class="bg-white dark:bg-dark pr-4 max-sm:pl-4 sm:-mt-64 text-5xl! lg:text-6xl! xl:text-7xl!">
                 <TypedText>
@@ -71,7 +39,7 @@ const Home: Component = () => {
                 </TypedText>
             </h1>
 
-            <h1 class="bg-white dark:bg-dark pr-4 max-sm:pl-4 text-2xl! lg:text-4xl! mt-[-1px]">
+            <h1 class="bg-white dark:bg-dark pr-4 max-sm:pl-4 text-2xl! lg:text-4xl! -mt-px">
                 <TypedText offset={1.5}>
                     This is my blog
                 </TypedText>
