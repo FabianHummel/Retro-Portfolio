@@ -25,12 +25,13 @@ export default function Background(props: BackgroundProps) {
 
     const pos = createMousePosition(window, {
         touch: false,
+        followTouch: false
     });
 
     const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
         if (!canvas || event.gamma === null || event.beta === null) return;
-        canvas.style.setProperty('--offset-x', `${event.gamma / 4.0}px`);
-        canvas.style.setProperty('--offset-y', `${event.beta / 10.0}px`);
+        canvas.style.setProperty('--offset-x', `${event.gamma / 10.0}px`);
+        canvas.style.setProperty('--offset-y', `${event.beta / 6.0}px`);
     };
 
     window.addEventListener('deviceorientation', handleDeviceOrientation);
