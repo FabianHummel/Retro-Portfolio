@@ -1,6 +1,6 @@
 # Hangar Door & Ceiling Lights
 
-I worked on some scenic hangar elements such as the airlock door and ceiling light.
+I worked on some scenic hangar elements such as the airlock door and ceiling lights. Play the video with sound!
 
 ![Hangar door and ceiling lights demonstration](hangar-door-and-ceiling-lights.webm)
 

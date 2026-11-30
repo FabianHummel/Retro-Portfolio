@@ -91,7 +91,15 @@ export function applyClasses(element: HTMLElement, queryParams: URLSearchParams)
         element.playsInline = true;
         element.controls = false;
     }
-    
+
+    else if (queryParams.has("autoplay") && element instanceof HTMLVideoElement) {
+        element.autoplay = true;
+        element.muted = true;
+        element.loop = true;
+        element.playsInline = true;
+        element.controls = true;
+    }
+
     if (queryParams.get("class")) element.classList.add(...queryParams.get("class").split(","));
 }
 

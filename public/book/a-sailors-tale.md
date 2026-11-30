@@ -5,7 +5,7 @@
 
 A Sailor's Tale is an adventorous retro game about a seemingly lonely sailor. Complete quests in a storyline-driven world full of fun things to explore.
 
-![A Sailor's Tale](a-sailors-tale/start-screen.gif?width=300px&align=right&border)
+![A Sailor's Tale](a-sailors-tale/start-screen.gif?class=half&align=right&border)
 
 The idea for this game came to me not a long time ago - I only started working recently on it, when the motivation for other projects wasn't quite there. I've always wanted to make a game in that iconic ~ retro-pokemon-like style ~, I honestly find it absolutely gorgeous.
 

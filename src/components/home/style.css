@@ -9,63 +9,47 @@ html {
     height: calc(100vh - var(--navbar-height));
 }
 
+@property --parallax-offset {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
 @keyframes parallax {
     from {
         translate: 0px 0px;
+        --parallax-offset: 0px;
     }
     to {
         translate: 0px 100%;
+        --parallax-offset: 100px;
     }
+}
+
+@property --offset-x {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --offset-y {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
 }
 
 #background-image {
-    @apply absolute inset-0;
-    --num-tiles-x: 11;
-
-    @media (width < theme(--breakpoint-xl)) {
-        --num-tiles-x: 9;
-    }
-
-    @media (width < theme(--breakpoint-lg)) {
-        --num-tiles-x: 7;
-    }
-
-    @media (width < theme(--breakpoint-sm)) {
-        --num-tiles-x: 5;
-    }
-}
-
-@keyframes flip {
-    from {
-        transform: rotateY(0deg);
-    }
-    to {
-        transform: rotateY(180deg);
-    }
-}
-
-.background-image-tile {
-    @apply absolute inset-0 -z-10;
-    background-position: calc(var(--bg-x) + var(--offset-x)) calc(var(--bg-y) + var(--offset-y)), calc(var(--bg-x) - var(--offset-x)) calc(var(--bg-y) - var(--offset-y));
-    background-size: var(--bg-size);
-    background-repeat: no-repeat;
+    @apply absolute inset-0 -z-10 w-full h-full;
     mask: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, black 40%);
     mask-size: var(--bg-size) 100%;
     mask-position: var(--bg-x) 100%;
     mask-repeat: no-repeat;
-    transition: background-position 0.3s ease-out;
+    transition: --offset-x 0.1s ease, --offset-y 0.1s ease;
     animation: parallax linear, flip linear 1s;
     scale: 1.1;
-    /*transform-origin: top center;*/
 }
 
-.background-image-tile.nice {
-    background: linear-gradient(to right, #000 70%, red 75%) !important;
-    mask: none !important;
-}
-
-.background-image-tile.background-2 {
-    background-image: url("/img/home/backgrounds/2-subject.webp"), url("/img/home/backgrounds/2-background.webp");
+#background-image.background-2 {
     --bg-x: 65%;
     --bg-y: 30%;
     --bg-size: 45%;
@@ -88,8 +72,7 @@ html {
     }
 }
 
-.background-image-tile.background-3 {
-    background-image: url("/img/home/backgrounds/3-subject.webp"), url("/img/home/backgrounds/3-background.webp");
+#background-image.background-3 {
     --bg-x: 65%;
     --bg-y: 50%;
     --bg-size: 40%;

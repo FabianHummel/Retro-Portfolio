@@ -8,7 +8,7 @@ import { theme } from "@src/App";
 import { Component } from "solid-js";
 import homeStyle from "@components/home/style.css?inline";
 import AustriaFlag from "@components/home/AustriaFlag";
-import { Background2 } from "@components/home/Background2";
+import Background from "@components/home/Background";
 
 const Home: Component = () => {
 
@@ -31,7 +31,7 @@ const Home: Component = () => {
         <style>{homeStyle}</style>
 
         <section id="home-section" class="relative sm:overflow-clip flex flex-col sm:justify-center items-start pl-4 sm:pl-10 md:pl-24 lg:pl-42 xl:pl-60 pt-18 sm:pt-52">
-            <Background2 id="background-image" />
+            <Background id="background-image" class="background-3" playlist={[3, 2]} />
 
             <h1 class="bg-white dark:bg-dark pr-4 max-sm:pl-4 sm:-mt-64 text-5xl! lg:text-6xl! xl:text-7xl!">
                 <TypedText>
@@ -68,7 +68,7 @@ const Home: Component = () => {
         </section>
 
         <Chapter title="> About me" text={[
-            <p>Hi there! I am Fabian, a silly {getAge()} year old <AustriaFlag /> Austrian engineer that tries to experiment with many different things in his life - mostly with <A href="projects">software</A> - but occasionally even <A href="gallery">arts</A> and <A href="book/fursuit-making.md">crafts</A>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>,
+            <p>Hi there! I am Fabian, a silly {getAge()} year old <AustriaFlag /> Austrian engineer that tries to experiment with many different things in his life - mostly with <A href="projects">software</A> - but occasionally even <A href="music">music</A>, <A href="gallery">arts</A> and <A href="book/fursuit-making.md">crafts</A>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>,
 
             <p>Since 4th grade primary school I started making small games in the Unity engine <i>(of which I haven't finished a single one, but more about that <A href="/book/unity-games.md">here</A>...)</i>. Later I professionally learnt computer science at a higher technical highschool (HTL) and am currently employed as a fulltime software engineer.</p>,
 
@@ -105,7 +105,7 @@ const Home: Component = () => {
         <Chapter title="> Employment" text={[
             <span>During the summer holidays of my last two years at Spengergasse, I had the opportunity to complete an internship for two months at <img src="/img/home/Erste Digital.png" alt="Erste Digital" class="inline h-6 align-text-top rounded-md ml-1" /> (Erste Digital), the tech-division of Austria's biggest bank - <img src="/img/home/Erste Bank.png" alt="Erste Bank" class="inline h-6 align-text-top" /> Erste Bank.</span>,
 
-            <span>I really liked it there - the location was very convenient (right next to the main train station), my colleagues were all super friendly and I could genuinely imagine myself working there for a longer period of time - <i>maybe not for the rest of my life,</i> but definitely the upcoming few years!</span>,
+            <span>I really liked it there - the location was very convenient (right next to the main train station), my colleagues were all super friendly and I could genuinely imagine myself working there for quite some time!</span>,
 
             "After finishing the matura I contacted my previous boss and he eventually got me a full-time position in a different department, which I am very grateful for, as it secured an essential part of my adulthood."
         ]} decoration={[
@@ -122,8 +122,8 @@ const Home: Component = () => {
 
         <section class="relative py-20 md:py-36 flex flex-col gap-5 justify-center items-center">
             <h1 class="text-center">
-                ~ More about me in<br class="block md:hidden" /> <A href="/book/about-me.md">my book!</A>&nbsp;
-                <A href="/book/about-me.md">
+                ~ More about me in<br class="block md:hidden" /> <A href="/book">my book!</A>&nbsp;
+                <A href="/book">
                     <PixelImage class="inline" src="img/Book.png" darkSrc="img/Book Dark.png" w={12} h={12} scale={3} />
                 </A> ~
             </h1>
