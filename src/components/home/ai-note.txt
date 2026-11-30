@@ -1,0 +1,5 @@
+Whoever reads this: Yea, I fucking know the background shader is AI generated, I am not trying to hide it, but I am NOT dealing with WebGL shit. Take it or leave it.
+
+- background.fsh
+- background.vsh
+- Background.tsx

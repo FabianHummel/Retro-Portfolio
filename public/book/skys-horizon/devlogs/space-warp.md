@@ -2,7 +2,7 @@
 
 Space flight plays an essential role in Sky's Horizon, therefore it should look and feel realistic. In the video below, you can see the first working version of the shader (currently without any extra effects):
 
-![Demonstration of space warp shader](space-warp-shader.webm)
+![Demonstration of space warp shader](space-warp-shader.webm?autoplay)
 
 In the future I will definitely need to improve the effect further, like adding colored trails and metal sparks or an halo around the spaceship's hull to make it even more realistic.
 

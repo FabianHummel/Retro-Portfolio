@@ -9,32 +9,47 @@ html {
     height: calc(100vh - var(--navbar-height));
 }
 
+@property --parallax-offset {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
 @keyframes parallax {
     from {
-        transform: translate(0px 0px);
+        translate: 0px 0px;
+        --parallax-offset: 0px;
     }
     to {
-        transform: translate(0px, 100%);
+        translate: 0px 100%;
+        --parallax-offset: 100px;
     }
 }
 
-#background-images {
-    @apply absolute inset-0 -z-10;
-    background-position: calc(var(--bg-x) + var(--offset-x)) calc(var(--bg-y) + var(--offset-y)), calc(var(--bg-x) - var(--offset-x)) calc(var(--bg-y) - var(--offset-y));
-    background-size: var(--bg-size);
-    background-repeat: no-repeat;
+@property --offset-x {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --offset-y {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+#background-image {
+    @apply absolute inset-0 -z-10 w-full h-full;
     mask: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, black 40%);
     mask-size: var(--bg-size) 100%;
     mask-position: var(--bg-x) 100%;
     mask-repeat: no-repeat;
-    transition: background-position 0.3s ease-out;
-    animation: parallax linear;
+    transition: --offset-x 0.1s ease, --offset-y 0.1s ease;
+    animation: parallax linear, flip linear 1s;
     scale: 1.1;
-    transform-origin: top center;
 }
 
-#background-images.background-2 {
-    background-image: url("/img/home/backgrounds/2-subject.webp"), url("/img/home/backgrounds/2-background.webp");
+#background-image.background-2 {
     --bg-x: 65%;
     --bg-y: 30%;
     --bg-size: 45%;
@@ -57,8 +72,7 @@ html {
     }
 }
 
-#background-images.background-3 {
-    background-image: url("/img/home/backgrounds/3-subject.webp"), url("/img/home/backgrounds/3-background.webp");
+#background-image.background-3 {
     --bg-x: 65%;
     --bg-y: 50%;
     --bg-size: 40%;
