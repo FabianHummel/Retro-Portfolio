@@ -31,7 +31,7 @@ const Home: Component = () => {
         <style>{homeStyle}</style>
 
         <section id="home-section" class="relative sm:overflow-clip flex flex-col sm:justify-center items-start pl-4 sm:pl-10 md:pl-24 lg:pl-42 xl:pl-60 pt-18 sm:pt-52">
-            <Background id="background-image" class="background-3" playlist={[3, 2]} />
+            <Background id="background-image" class="background-3" playlist={[3, 4, 2]} />
 
             <h1 class="bg-white dark:bg-dark pr-4 max-sm:pl-4 sm:-mt-64 text-5xl! lg:text-6xl! xl:text-7xl!">
                 <TypedText>
